@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial;
+  text-align: center;
+  color: white;
+  background: radial-gradient(circle, #2b0018, #000);
+}
+
+/* cinematic blur glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,0,100,0.25), transparent);
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  margin-top: 10%;
+}
+
+/* cinematic fade scenes */
+.scene {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff4d6d, #ff99aa);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 50, 100, 0.8);
+}
+
+.glow {
+  font-size: 45px;
+  color: #ff4d6d;
+  text-shadow:
+    0 0 10px #ff1a4d,
+    0 0 25px #ff4d6d,
+    0 0 40px #ff99aa;
+}
+
+#photo {
+  width: 360px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 40px rgba(255, 0, 100, 0.6);
+}
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  color: #ff3355;
+  font-size: 18px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
